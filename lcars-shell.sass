@@ -7,6 +7,13 @@ html
   +tablet
     overflow: hidden
 
+@media (prefers-color-scheme: dark)
+  :root:not(.theme-light, [data-theme="light"])
+    --bulma-body-background-color: #000
+
+:root.theme-dark, :root[data-theme="dark"]
+  --bulma-body-background-color: #000
+
 body
   display: block
   padding: 1rem
