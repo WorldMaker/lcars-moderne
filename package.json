@@ -6,7 +6,7 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "node _build.js",
-    "test": "echo \"Nothing to test\""
+    "test": "npm run build && node --test"
   },
   "repository": {
     "type": "git",

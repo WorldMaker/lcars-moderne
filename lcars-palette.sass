@@ -113,9 +113,9 @@ $semantic-colors: (
     .#{$name}, [data-lcars-theme="#{$name}"]
       @include register-palette($palette)
 
-    .#{$name}.theme-dark, .#{$name}[data-bulma-theme="dark"], [data-lcars-theme="#{$name}"].theme-dark, [data-lcars-theme="#{$name}"][data-bulma-theme="dark"]
+    .#{$name}.theme-dark, .#{$name}[data-bulma-theme="dark"], [data-lcars-theme="#{$name}"].theme-dark, [data-lcars-theme="#{$name}"][data-bulma-theme="dark"], .theme-dark .#{$name}:not(.theme-light):not([data-bulma-theme="light"]), [data-bulma-theme="dark"] .#{$name}:not(.theme-light):not([data-bulma-theme="light"]), .theme-dark [data-lcars-theme="#{$name}"]:not(.theme-light):not([data-bulma-theme="light"]), [data-bulma-theme="dark"] [data-lcars-theme="#{$name}"]:not(.theme-light):not([data-bulma-theme="light"])
       @include register-on-scheme-colors($palette, 9%)
 
     @media (prefers-color-scheme: dark)
-      .#{$name}:not(.theme-light):not([data-bulma-theme="light"]), [data-lcars-theme="#{$name}"]:not(.theme-light):not([data-bulma-theme="light"])
+      :root:not(.theme-light):not([data-bulma-theme="light"]) .#{$name}, :root:not(.theme-light):not([data-bulma-theme="light"]) [data-lcars-theme="#{$name}"], .#{$name}:not(.theme-light):not([data-bulma-theme="light"]), [data-lcars-theme="#{$name}"]:not(.theme-light):not([data-bulma-theme="light"])
         @include register-on-scheme-colors($palette, 9%)
