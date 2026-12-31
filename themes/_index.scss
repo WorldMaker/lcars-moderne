@@ -1,9 +1,12 @@
 /* Bulma Themes */
 @charset "utf-8";
 
+@use "sass:map";
+
 @use "../node_modules/bulma/sass/utilities/initial-variables" as iv;
 @use "../node_modules/bulma/sass/utilities/css-variables" as cv;
 
+@use "../lcars-palette.sass" as lcars;
 @use "../node_modules/bulma/sass/themes/light" as light;
 @use "dark";
 @use "../node_modules/bulma/sass/themes/setup" as setup;
@@ -16,21 +19,57 @@
 // prefers-color-scheme: light
 @include cv.system-theme($name: "light") {
   @include light.light-theme;
+
+  @each $name, $colors in lcars.$palette {
+    .#{$name} {
+      @include cv.generate-color-palette('primary', map.get($colors, "elbo"), light.$scheme-main-l);
+      @include cv.generate-on-scheme-colors('primary', map.get($colors, "elbo"), light.$scheme-main);
+      @include cv.generate-color-palette('info', map.get($colors, "accent1"), light.$scheme-main-l);
+      @include cv.generate-on-scheme-colors('info', map.get($colors, "accent1"), light.$scheme-main);
+    }
+  }
 }
 
 // prefers-color-scheme: dark
 @include cv.system-theme($name: "dark") {
   @include dark.dark-theme;
+
+  @each $name, $colors in lcars.$palette {
+    .#{$name} {
+      @include cv.generate-color-palette('primary', map.get($colors, "elbo"), dark.$scheme-main-l); 
+      @include cv.generate-on-scheme-colors('primary', map.get($colors, "elbo"), dark.$scheme-main);
+      @include cv.generate-color-palette('info', map.get($colors, "accent1"), dark.$scheme-main-l);
+      @include cv.generate-on-scheme-colors('info', map.get($colors, "accent1"), dark.$scheme-main);
+    }
+  }
 }
 
 // :root, [data-theme=light], .theme-light
 @include cv.bulma-theme($name: "light") {
   @include light.light-theme;
   @include setup.setup-theme;
+
+  @each $name, $colors in lcars.$palette {
+    .#{$name} {
+      @include cv.generate-color-palette('primary', map.get($colors, "elbo"), light.$scheme-main-l);
+      @include cv.generate-on-scheme-colors('primary', map.get($colors, "elbo"), light.$scheme-main);
+      @include cv.generate-color-palette('info', map.get($colors, "accent1"), light.$scheme-main-l);
+      @include cv.generate-on-scheme-colors('info', map.get($colors, "accent1"), light.$scheme-main);
+    }
+  }
 }
 
 // [data-theme=dark], .theme-dark
 @include cv.bulma-theme($name: "dark") {
   @include dark.dark-theme;
   @include setup.setup-theme;
+
+  @each $name, $colors in lcars.$palette {
+    .#{$name} {
+      @include cv.generate-color-palette('primary', map.get($colors, "elbo"), dark.$scheme-main-l); 
+      @include cv.generate-on-scheme-colors('primary', map.get($colors, "elbo"), dark.$scheme-main);
+      @include cv.generate-color-palette('info', map.get($colors, "accent1"), dark.$scheme-main-l);
+      @include cv.generate-on-scheme-colors('info', map.get($colors, "accent1"), dark.$scheme-main);
+    }
+  }
 }
