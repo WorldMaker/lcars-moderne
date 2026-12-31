@@ -4,7 +4,6 @@
 @forward "./typography.sass"
 
 // *** Palettes ***
-@use './lcars-palette.sass' as *
 @use './tango.sass' as *
 
 // *** Pygments highlight styles (tango) ***
@@ -31,6 +30,12 @@
     $turquoise: $skyBlue1, // var(--lcars-primary), // $skyBlue0
     $cyan: $skyBlue0, // var(--lcars-accent1), // $skyBlue0
     $yellow: $butter0,
+    $primary: #ff7700,
+    $link: #ffcc99,
+    $info: #ffeecc,
+    $success: #ffeecc,
+    $warning: #ffaa44,
+    $danger: #ff4400,
 
     // *** Typography ***
     $family-sans-serif: $sans,
@@ -64,6 +69,9 @@
     // $scheme-main: black,
     // $scheme-invert: $aluminium0,
 )
+
+@use './lcars-palette.sass' as lcars
+
 @forward "node_modules/bulma/sass/base" with (
     $body-font-size: 20px,
 )
@@ -75,3 +83,5 @@
 @forward './admonitions.sass'
 @forward './elements.sass'
 @forward './lcars-shell.sass'
+
+@include lcars.themes
