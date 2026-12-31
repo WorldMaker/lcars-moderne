@@ -1,5 +1,7 @@
 @charset "utf-8"
 
+@use 'sass:map'
+
 @use "./typography.sass" as *
 @forward "./typography.sass"
 
@@ -51,6 +53,8 @@
     // $link-hover-background: $skyBlue2,
     // $link-active: $skyBlue2,
     // $link-active-background: $skyBlue2,
+    $primary: map.get(map.get($palette, $default-scheme), "elbo"),
+    $info: map.get(map.get($palette, $default-scheme), "accent1"),
 
     // $code: white,
     // $code-background: black,
@@ -67,7 +71,7 @@
 @forward "node_modules/bulma/sass/base" with (
     $body-font-size: 20px,
 )
-@forward "node_modules/bulma/sass/themes"
+@forward "themes"
 @forward "node_modules/bulma/sass/elements"
 @forward "node_modules/bulma/sass/components"
 
