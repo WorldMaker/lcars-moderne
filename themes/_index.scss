@@ -4,7 +4,7 @@
 @use "../node_modules/bulma/sass/utilities/initial-variables" as iv;
 @use "../node_modules/bulma/sass/utilities/css-variables" as cv;
 
-@use "light";
+@use "../node_modules/bulma/sass/themes/light" as light;
 @use "dark";
 @use "../node_modules/bulma/sass/themes/setup" as setup;
 
